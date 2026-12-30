@@ -37,10 +37,14 @@ python3 -m pytest tests -q     # uji
 
 Tanpa dependensi, tanpa kunci API, deterministik dengan `rng_seed`.
 
-## Gate
+## Sumber kebenaran tunggal
 
-`swarm/gate.py`: (n OOS ≥ 231 & PF ≥ 1,2) atau (n ≥ 100 & PF ≥ 1,30),
-t ≥ 2, expectancy > 0 pada biaya 2×, positif tanpa 10 trade terbaik.
-Belum lolos = label **BELUM TERBUKTI** tetap menempel.
+`swarm/aturan.py` + `docs/GATE.md` adalah rujukan tunggal aturan
+swarm live, backtest, MT5 Remote Paper, dan repo lain: 12 agen,
+keputusan pemenang ≥7/12 unggul ≥2, rem konsensus ekstrem
+(pemenang ≥9/12 atau margin ≥8), gate backtest. Simulasi 200 agen
+di `swarm/engine.py` prototipe skenario, bukan mesin live dan belum
+di-backtest sebagai mesin itu. Backtest 30 Des 2026 gagal gate
+(OOS PF 1,105, t 1,43), auto trade Paper saja, label BELUM TERBUKTI.
 
 Lisensi MIT untuk kode repo ini.

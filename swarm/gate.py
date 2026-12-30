@@ -5,6 +5,8 @@ t >= 2, expectancy > 0 pada biaya 2x, positif tanpa 10 trade terbaik.
 """
 import math
 
+from swarm.aturan import GATE
+
 
 def check_gate(pnls: list[float], cost_per_trade: float = 0.0) -> dict:
     n = len(pnls)
@@ -18,8 +20,9 @@ def check_gate(pnls: list[float], cost_per_trade: float = 0.0) -> dict:
     t = mean / (math.sqrt(var) / math.sqrt(n)) if var > 0 else 0.0
     expectancy_2x = mean - 2 * cost_per_trade
     tanpa_10 = sum(sorted(pnls)[:-10]) if n > 10 else sum(pnls)
-    syarat_n_pf = (n >= 231 and pf >= 1.2) or (n >= 100 and pf >= 1.30)
-    lolos = bool(syarat_n_pf and t >= 2 and expectancy_2x > 0 and tanpa_10 > 0)
+    syarat_n_pf = ((n >= GATE["n_oos_min_pf_1_2"] and pf >= GATE["pf_min_n_besar"])
+                   or (n >= GATE["n_oos_min_pf_1_30"] and pf >= GATE["pf_min_n_kecil"]))
+    lolos = bool(syarat_n_pf and t >= GATE["t_min"] and expectancy_2x > 0 and tanpa_10 > 0)
     return {"lolos": lolos, "n": n, "pf": round(pf, 3), "t": round(t, 3),
             "expectancy_biaya_2x": round(expectancy_2x, 4),
             "tanpa_10_terbaik": round(tanpa_10, 2),
